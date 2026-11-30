@@ -65,8 +65,18 @@ class Config:
         """Every job name available, with where it comes from."""
         found = {ep.name: f"package ({ep.value})"
                  for ep in entry_points(group=ENTRY_POINT_GROUP)}
-        found.update({name: "registry" for name in self.jobs})
+        registry = _display(self.path)
+        found.update({name: registry for name in self.jobs})
         return dict(sorted(found.items()))
+
+
+def _display(path: Path) -> str:
+    """A path as the user would type it: symlinks followed, home shown as ~."""
+    real = Path(path).expanduser().resolve()
+    try:
+        return "~/" + str(real.relative_to(Path.home()))
+    except ValueError:
+        return str(real)
 
 
 def load(path: Path | None = None) -> Config:

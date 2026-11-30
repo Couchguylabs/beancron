@@ -89,8 +89,9 @@ def main(argv: list[str] | None = None) -> int:
         jobs = scheduler.config.known_jobs()
         if not jobs:
             print(f"No jobs. Add some to {scheduler.config.path}")
+        width = max(map(len, jobs), default=0)
         for name, source in jobs.items():
-            print(f"{name}  ({source})")
+            print(f"{name.ljust(width)}  {source}")
         return 0
 
     return 2

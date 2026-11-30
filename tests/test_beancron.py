@@ -248,7 +248,7 @@ class CliTests(unittest.TestCase):
                 for argv, code, expect in [
                     (["list"], 0, "greet"),
                     (["check"], 0, "OK: 1 schedule"),
-                    (["jobs"], 0, "hello  (registry)"),
+                    (["jobs"], 0, "config.toml"),
                     (["run", "greet"], 0, "greet: ok"),
                     (["run", "nope"], 2, ""),
                 ]:

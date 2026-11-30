@@ -56,7 +56,7 @@ Python packages can also register jobs themselves, with an entry point in the
 
 ```toml
 [project.entry-points."beancron.jobs"]
-rules = "fava_rules.jobs:run"
+beanbankrules = "beanbankrules.cli:job"
 ```
 
 ## Schedule entries
@@ -117,7 +117,7 @@ beancron run NAME             run one entry now
 beancron run NAME --chain     ...and everything that runs after it
 beancron list                 schedules, next run, last result
 beancron check                problems in the schedule and registry
-beancron jobs                 job names available
+beancron jobs                 job names available, and where each comes from
 ```
 
 A manual `run --chain` ignores entry start dates, so you can test before they begin.
