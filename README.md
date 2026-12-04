@@ -144,6 +144,10 @@ Only one beancron runs jobs at a time. A tick that finds another still running e
 and the next tick catches up. Cron times that passed while the machine was off are
 skipped unless the entry says `missed: "run"`.
 
+## Credits
+
+Built with Claude. I designed it, review every change, and run it on my own books daily.
+
 ## License
 
 MIT
