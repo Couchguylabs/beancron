@@ -4,12 +4,23 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "beancron"
-version = "0.1.0"
+version = "0.1.1"
 description = "A crontab that lives in your Beancount ledger"
 readme = "README.md"
 license = { text = "MIT" }
+authors = [{ name = "Couchguy Labs" }]
 requires-python = ">=3.11"
+keywords = ["beancount", "fava", "plain-text-accounting"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
 dependencies = ["beancount>=3.0"]
+
+[project.urls]
+Homepage = "https://github.com/Couchguylabs/beancron"
+Issues = "https://github.com/Couchguylabs/beancron/issues"
 
 [project.scripts]
 beancron = "beancron.cli:main"
